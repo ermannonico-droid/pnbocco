@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Bocc&#xF2; &#x2014; Prima Nota</title>
+<meta name="apple-mobile-web-app-title" content="Bocc&#xF2; Prima Nota">
+<meta name="theme-color" content="#1F4E79">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--blu:#1F4E79;--arancio:#FF6600;--arancio2:#fff3ea;--rosso:#CC0000;--rosso2:#fff0f0;--verde:#006600;--verde2:#efffef;--grigio:#f5f5f5;--bordo:#ddd;--r:14px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f0f2f5;color:#222;min-height:100dvh;padding-bottom:90px}
+header{background:var(--blu);color:#fff;padding:10px 14px 8px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.header-brand{display:flex;align-items:center;gap:10px}
+.header-brand-name{font-size:1.15rem;font-weight:800;line-height:1.1;color:#fff}
+.header-brand-sub{font-size:.8rem;opacity:.72;font-weight:500;color:#fff;display:block}
+.nav-mese{display:flex;align-items:center;justify-content:space-between}
+.nav-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;padding:6px 14px;font-size:1rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nav-btn:active{background:rgba(255,255,255,.3)}
+.nav-label{font-size:1rem;font-weight:700;color:#fff;text-align:center;flex:1}
+.nav-sub{font-size:.72rem;opacity:.65;text-align:center;margin-top:1px}
+.tabs{display:flex;background:var(--blu);border-top:1px solid rgba(255,255,255,.15)}
+.tab{flex:1;padding:9px 2px;text-align:center;font-size:.72rem;font-weight:600;color:rgba(255,255,255,.55);cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;-webkit-tap-highlight-color:transparent}
+.tab.active{color:#fff;border-bottom-color:var(--arancio)}
+.section{display:none;padding:10px}
+.section.active{display:block}
+.card{background:#fff;border-radius:var(--r);margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,.08);overflow:hidden}
+.card-header{background:var(--arancio2);border-left:4px solid var(--arancio);padding:11px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.card-header .day-label{font-weight:700;font-size:.95rem;color:var(--blu)}
+.card-header .day-total{font-weight:700;font-size:.95rem;color:var(--verde)}
+.card-header .day-total.zero{color:#bbb}
+.card-header .chevron{font-size:.75rem;color:#999;margin-left:6px;transition:transform .2s}
+.card.open .chevron{transform:rotate(180deg)}
+.card-body{display:none;padding:12px 14px 14px;border-top:1px solid var(--bordo)}
+.card.open .card-body{display:block}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#555;margin-bottom:4px}
+.field.nero label{color:var(--rosso)}
+.field input[type="number"],.field input[type="text"]{width:100%;padding:13px 14px;border:1.5px solid var(--bordo);border-radius:10px;font-size:1.1rem;background:var(--grigio);-webkit-appearance:none;appearance:none;transition:border-color .15s,background .15s}
+.field input:focus{outline:none;border-color:var(--arancio);background:#fff}
+.field.nero input{border-color:#f9b3b3;background:var(--rosso2);color:var(--rosso);font-weight:700}
+.field.nero input:focus{border-color:var(--rosso)}
+.totale-giorno{background:var(--verde2);border:1.5px solid #9dc99d;border-radius:10px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;margin-top:2px}
+.totale-giorno span:first-child{font-size:.85rem;font-weight:700;color:var(--verde);text-transform:uppercase}
+.totale-giorno span:last-child{font-size:1.15rem;font-weight:800;color:var(--verde)}
+.rcard{background:#fff;border-radius:var(--r);margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.08);overflow:hidden}
+.rcard-title{background:var(--blu);color:#fff;padding:10px 16px;font-weight:700;font-size:.92rem}
+.rrow{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--bordo)}
+.rrow:last-child{border-bottom:none}
+.rrow .rl{font-size:.92rem;color:#333}
+.rrow .rv{font-size:.98rem;font-weight:700}
+.rrow .rp{font-size:.75rem;color:#888;margin-top:1px;text-align:right}
+.rrow.nero .rl{color:var(--rosso);font-weight:700}
+.rrow.nero .rv{color:var(--rosso)}
+.rrow.totale{background:var(--verde2)}
+.rrow.totale .rl{color:var(--verde);font-weight:800;font-size:.95rem}
+.rrow.totale .rv{color:var(--verde);font-size:1.1rem}
+.anno-card{background:#fff;border-radius:var(--r);margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.08);overflow:hidden}
+.anno-title{background:var(--blu);color:#fff;padding:10px 16px;font-weight:700;font-size:.95rem}
+.anno-mese-row{border-bottom:1px solid var(--bordo);padding:10px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.anno-mese-row:last-child{border-bottom:none}
+.anno-mese-header{display:flex;justify-content:space-between;align-items:center}
+.anno-mese-name{font-size:.92rem;font-weight:700;color:var(--blu)}
+.anno-mese-tot{font-size:.92rem;font-weight:700;color:var(--verde)}
+.anno-mese-tot.zero{color:#bbb}
+.anno-mese-detail{display:none;margin-top:8px;grid-template-columns:1fr 1fr;gap:4px}
+.anno-mese-row.open .anno-mese-detail{display:grid}
+.anno-detail-item{background:var(--grigio);border-radius:7px;padding:6px 10px}
+.anno-detail-item .adi-l{font-size:.68rem;color:#777;text-transform:uppercase}
+.anno-detail-item .adi-v{font-size:.88rem;font-weight:700;color:#333}
+.anno-detail-item.nero-item .adi-v{color:var(--rosso)}
+.anno-totale-row{background:var(--verde2);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-top:2px solid #9dc99d}
+.anno-totale-row .atl{font-size:.92rem;font-weight:800;color:var(--verde)}
+.anno-totale-row .atv{font-size:1.1rem;font-weight:800;color:var(--verde)}
+.imp-card{background:#fff;border-radius:var(--r);margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.08);overflow:hidden}
+.imp-card .rcard-title{background:var(--blu);color:#fff;padding:10px 16px;font-weight:700;font-size:.92rem}
+.anno-input-row{display:flex;align-items:center;gap:10px;padding:12px 16px}
+.anno-input-row label{font-size:.9rem;font-weight:600;color:#555;white-space:nowrap}
+.anno-input-row input{flex:1;padding:10px 12px;border:1.5px solid var(--bordo);border-radius:8px;font-size:1rem;background:var(--grigio)}
+.btn-reset{width:100%;padding:13px;background:#eee;color:#c00;border:none;border-radius:10px;font-size:.9rem;font-weight:700;cursor:pointer;margin-top:4px}
+.btn-reset:active{background:#fdd}
+.info-row{padding:10px 16px;border-bottom:1px solid var(--bordo);font-size:.85rem;color:#555}
+.info-row:last-child{border-bottom:none}
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;background:var(--blu);color:#fff;padding:6px 4px 8px;display:flex;justify-content:space-around;align-items:center;box-shadow:0 -2px 12px rgba(0,0,0,.25);z-index:99}
+.bb-item{text-align:center;flex:1}
+.bb-item .bb-val{font-size:.8rem;font-weight:800}
+.bb-item .bb-val.nero-val{color:#ff8888}
+.bb-item .bb-val.tot-val{color:#7fffb0}
+.bb-item .bb-val.anno-val{color:#ffd966}
+.bb-item .bb-lbl{font-size:.58rem;opacity:.65;margin-top:1px}
+.bb-sep{width:1px;background:rgba(255,255,255,.25);height:28px;flex-shrink:0}
+.print-btn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:5px 11px;font-size:.82rem;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.print-btn:active{background:rgba(255,255,255,.35)}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;align-items:flex-end;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal-box{background:#fff;border-radius:20px 20px 0 0;padding:20px 16px 32px;width:100%;max-width:480px}
+.modal-title{font-size:1.05rem;font-weight:800;color:var(--blu);margin-bottom:6px;text-align:center}
+.modal-sub{font-size:.82rem;color:#777;text-align:center;margin-bottom:18px}
+.modal-opt{display:flex;align-items:center;gap:12px;padding:13px 16px;border:1.5px solid var(--bordo);border-radius:12px;margin-bottom:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.modal-opt:active,.modal-opt:hover{background:var(--arancio2);border-color:var(--arancio)}
+.modal-opt .opt-icon{font-size:1.6rem}
+.modal-opt .opt-text .ot-title{font-size:.92rem;font-weight:700;color:#222}
+.modal-opt .opt-text .ot-desc{font-size:.75rem;color:#888;margin-top:2px}
+.modal-cancel{width:100%;padding:12px;background:#f0f0f0;color:#555;border:none;border-radius:10px;font-size:.9rem;font-weight:700;cursor:pointer;margin-top:4px}
+.modal-cancel:active{background:#e0e0e0}
+#printArea{display:none}
+@media print{
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important;font-family:Arial,sans-serif;color:#000;padding:10mm}
+  .pr-header{text-align:center;margin-bottom:8mm}
+  .pr-header h2{font-size:16pt;margin-bottom:2mm}
+  .pr-header p{font-size:10pt;color:#555}
+  .pr-table{width:100%;border-collapse:collapse;margin-bottom:8mm;font-size:9pt}
+  .pr-table th{background:#1F4E79;color:#fff;padding:4px 6px;text-align:left;border:1px solid #999}
+  .pr-table td{padding:4px 6px;border:1px solid #ddd;vertical-align:top}
+  .pr-table tr:nth-child(even) td{background:#f9f9f9}
+  .pr-table .nero{color:#CC0000;font-weight:bold}
+  .pr-table .totrow td{font-weight:bold;background:#efffef!important;border-top:2px solid #006600}
+  .pr-footer{font-size:8pt;color:#aaa;text-align:center;margin-top:10mm;border-top:1px solid #ddd;padding-top:3mm}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="header-brand">
+      <svg width="44" height="44" viewBox="0 0 46 46" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;border-radius:9px">
+        <rect width="46" height="46" fill="#CE3439" rx="9"/>
+        <text x="23" y="22" text-anchor="middle" dominant-baseline="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="13.5" fill="white" textLength="40" lengthAdjust="spacingAndGlyphs">BOCC&#xD2;</text>
+        <text x="23" y="36" text-anchor="middle" dominant-baseline="middle" font-family="Arial,sans-serif" font-weight="700" font-size="6.5" fill="white" letter-spacing="1.2">PIZZERIA</text>
+      </svg>
+      <div>
+        <span class="header-brand-name">Bocc&#xF2;</span>
+        <span class="header-brand-sub">Prima Nota</span>
+      </div>
+    </div>
+    <button class="print-btn" onclick="openPrintModal()">&#x1F5A8;&#xFE0F; Stampa</button>
+  </div>
+  <div class="nav-mese">
+    <button class="nav-btn" onclick="cambiaMe(-1)">&#8249;</button>
+    <div>
+      <div class="nav-label" id="navLabel">&#8212;</div>
+      <div class="nav-sub" id="navSub"></div>
+    </div>
+    <button class="nav-btn" onclick="cambiaMe(1)">&#8250;</button>
+  </div>
+</header>
+
+<div class="modal-overlay" id="printModal" onclick="if(event.target===this)closePrintModal()">
+  <div class="modal-box">
+    <div class="modal-title">&#x1F5A8;&#xFE0F; Cosa vuoi stampare?</div>
+    <div class="modal-sub" id="modalSub"></div>
+    <div class="modal-opt" onclick="doPrint('giorni')">
+      <span class="opt-icon">&#x1F4CB;</span>
+      <div class="opt-text"><div class="ot-title">Dettaglio giornaliero</div><div class="ot-desc">Tutti i giorni del mese con cassa, POS, altro e Glovo</div></div>
+    </div>
+    <div class="modal-opt" onclick="doPrint('mese')">
+      <span class="opt-icon">&#x1F4CA;</span>
+      <div class="opt-text"><div class="ot-title">Riepilogo del mese</div><div class="ot-desc">Totali per voce con percentuali e media giornaliera</div></div>
+    </div>
+    <div class="modal-opt" onclick="doPrint('anno')">
+      <span class="opt-icon">&#x1F4C5;</span>
+      <div class="opt-text"><div class="ot-title">Riepilogo annuale</div><div class="ot-desc">Tutti i 12 mesi con totale generale</div></div>
+    </div>
+    <button class="modal-cancel" onclick="closePrintModal()">Annulla</button>
+  </div>
+</div>
+
+<div id="printArea"></div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('giorni')">&#x1F4CB; Giorni</div>
+  <div class="tab" onclick="switchTab('mese')">&#x1F4CA; Mese</div>
+  <div class="tab" onclick="switchTab('anno')">&#x1F4C5; Anno</div>
+  <div class="tab" onclick="switchTab('imp')">&#x2699;&#xFE0F;</div>
+</div>
+
+<div class="section active" id="sezGiorni"></div>
+<div class="section" id="sezMese"></div>
+<div class="section" id="sezAnno"></div>
+<div class="section" id="sezImp">
+  <div class="imp-card">
+    <div class="rcard-title">&#x2699;&#xFE0F; Anno di riferimento</div>
+    <div class="anno-input-row">
+      <label>Anno:</label>
+      <input type="number" id="selAnno" min="2020" max="2099" inputmode="numeric">
+    </div>
+  </div>
+  <div class="imp-card">
+    <div class="rcard-title">&#x2139;&#xFE0F; Informazioni</div>
+    <div class="info-row">I dati vengono salvati nel browser del telefono e restano disponibili anche dopo la chiusura.</div>
+    <div class="info-row">Usa le frecce &#8249; &#8250; per navigare tra i mesi.</div>
+    <div class="info-row">La scheda Anno mostra il riepilogo di tutti i 12 mesi.</div>
+  </div>
+  <button class="btn-reset" onclick="resetMese()">&#x1F5D1;&#xFE0F; Azzera dati del mese corrente</button>
+</div>
+
+<div class="bottom-bar">
+  <div class="bb-item"><div class="bb-val" id="bbCassa">&#x20AC;0</div><div class="bb-lbl">Cassa</div></div>
+  <div class="bb-item"><div class="bb-val" id="bbPos">&#x20AC;0</div><div class="bb-lbl">POS</div></div>
+  <div class="bb-item"><div class="bb-val" id="bbAltro">&#x20AC;0</div><div class="bb-lbl">Altro</div></div>
+  <div class="bb-item"><div class="bb-val nero-val" id="bbNero">&#x20AC;0</div><div class="bb-lbl">Glovo</div></div>
+  <div class="bb-sep"></div>
+  <div class="bb-item"><div class="bb-val tot-val" id="bbTot">&#x20AC;0</div><div class="bb-lbl">Mese</div></div>
+  <div class="bb-item"><div class="bb-val anno-val" id="bbAnno">&#x20AC;0</div><div class="bb-lbl">Anno</div></div>
+</div>
+
+<script>
+var MESI=["","Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
+var GG=["Dom","Lun","Mar","Mer","Gio","Ven","Sab"];
+var curM,curA;
+function sKey(m,a){return"piz_"+a+"_"+String(m).padStart(2,"0")}
+function load(m,a){var r=localStorage.getItem(sKey(m,a));return r?JSON.parse(r):{}}
+function save(data){localStorage.setItem(sKey(curM,curA),JSON.stringify(data))}
+function giorni(m,a){return new Date(a,m,0).getDate()}
+function fmt(v){if(!v||v==0)return"–";return"€"+Number(v).toLocaleString("it-IT",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmtS(v){if(!v||v==0)return"€0";return"€"+Number(v).toLocaleString("it-IT",{minimumFractionDigits:0,maximumFractionDigits:0})}
+function totDay(d){return(+d.cassa||0)+(+d.pos||0)+(+d.asporto||0)+(+d.nero||0)}
+function sumData(data){var c=0,p=0,a=0,n=0;Object.values(data).forEach(function(d){c+=+d.cassa||0;p+=+d.pos||0;a+=+d.asporto||0;n+=+d.nero||0});return{cassa:c,pos:p,asporto:a,nero:n,tot:c+p+a+n}}
+function totAnnoCalc(){var t=0;for(var m=1;m<=12;m++)t+=sumData(load(m,curA)).tot;return t}
+
+function buildGiorni(){
+  var g=giorni(curM,curA),data=load(curM,curA),sec=document.getElementById("sezGiorni");
+  sec.innerHTML="";
+  for(var i=1;i<=g;i++){
+    var d=data[i]||{cassa:0,pos:0,asporto:0,nero:0,note:""};
+    var t=totDay(d),dw=GG[new Date(curA,curM-1,i).getDay()];
+    var c=document.createElement("div");c.className="card";c.id="card_"+i;
+    c.innerHTML='<div class="card-header" onclick="togCard('+i+')"><span class="day-label">'+dw+' '+i+'</span><span><span class="day-total '+(t==0?"zero":"") +'" id="tot_'+i+'">'+fmt(t)+'</span><span class="chevron">▼</span></span></div>'
+    +'<div class="card-body">'
+    +'<div class="field"><label>💵 Cassa (contanti)</label><input type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00" value="'+(d.cassa||"")+'" onchange="upF('+i+',\'cassa\',this.value)"></div>'
+    +'<div class="field"><label>💳 POS (carte)</label><input type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00" value="'+(d.pos||"")+'" onchange="upF('+i+',\'pos\',this.value)"></div>'
+    +'<div class="field"><label>📦 Altro</label><input type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00" value="'+(d.asporto||"")+'" onchange="upF('+i+',\'asporto\',this.value)"></div>'
+    +'<div class="field nero"><label>🛵 GLOVO</label><input type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00" value="'+(d.nero||"")+'" onchange="upF('+i+',\'nero\',this.value)"></div>'
+    +'<div class="field"><label>📝 Note</label><input type="text" placeholder="es. chiuso, evento…" value="'+(d.note||"")+'" onchange="upF('+i+',\'note\',this.value)"></div>'
+    +'<div class="totale-giorno"><span>Totale giorno</span><span id="totc_'+i+'">'+fmt(t)+'</span></div></div>';
+    sec.appendChild(c);
+  }
+  updateBar();
+}
+function togCard(i){document.getElementById("card_"+i).classList.toggle("open")}
+function upF(i,f,v){
+  var data=load(curM,curA);
+  if(!data[i])data[i]={cassa:0,pos:0,asporto:0,nero:0,note:""};
+  data[i][f]=f==="note"?v:(parseFloat(v)||0);save(data);
+  var t=totDay(data[i]);
+  document.getElementById("tot_"+i).textContent=fmt(t);
+  document.getElementById("tot_"+i).className="day-total "+(t==0?"zero":"");
+  document.getElementById("totc_"+i).textContent=fmt(t);
+  updateBar();
+}
+function updateBar(){
+  var s=sumData(load(curM,curA));
+  document.getElementById("bbCassa").textContent=fmtS(s.cassa);
+  document.getElementById("bbPos").textContent=fmtS(s.pos);
+  document.getElementById("bbAltro").textContent=fmtS(s.asporto);
+  document.getElementById("bbNero").textContent=fmtS(s.nero);
+  document.getElementById("bbTot").textContent=fmtS(s.tot);
+  document.getElementById("bbAnno").textContent=fmtS(totAnnoCalc());
+}
+function buildMese(){
+  var data=load(curM,curA),s=sumData(data);
+  var pct=function(v){return s.tot>0?(v/s.tot*100).toFixed(1)+"%":"–"};
+  var ggAtt=Object.values(data).filter(function(d){return totDay(d)>0}).length;
+  var media=ggAtt>0?fmt(s.tot/ggAtt):"–";
+  var totAnno={cassa:0,pos:0,asporto:0,nero:0,tot:0},annoRows="";
+  for(var m=1;m<=12;m++){
+    var ms=sumData(load(m,curA));
+    totAnno.cassa+=ms.cassa;totAnno.pos+=ms.pos;totAnno.asporto+=ms.asporto;totAnno.nero+=ms.nero;totAnno.tot+=ms.tot;
+    var isCur=(m===curM);
+    annoRows+='<div class="rrow'+(isCur?" totale":"")+'"><div class="rl">'+(isCur?"▶ ":"")+MESI[m]+'</div><div><div class="rv">'+(ms.tot>0?fmt(ms.tot):"–")+'</div></div></div>';
+  }
+  var pctA=function(v){return totAnno.tot>0?(v/totAnno.tot*100).toFixed(1)+"%":"–"};
+  document.getElementById("sezMese").innerHTML=
+    '<div class="rcard"><div class="rcard-title">📊 '+MESI[curM]+' '+curA+'</div>'
+    +'<div class="rrow"><div class="rl">💵 Cassa (contanti)</div><div><div class="rv">'+fmt(s.cassa)+'</div><div class="rp">'+pct(s.cassa)+'</div></div></div>'
+    +'<div class="rrow"><div class="rl">💳 POS (carte)</div><div><div class="rv">'+fmt(s.pos)+'</div><div class="rp">'+pct(s.pos)+'</div></div></div>'
+    +'<div class="rrow"><div class="rl">📦 Altro</div><div><div class="rv">'+fmt(s.asporto)+'</div><div class="rp">'+pct(s.asporto)+'</div></div></div>'
+    +'<div class="rrow nero"><div class="rl">🛵 GLOVO</div><div><div class="rv">'+fmt(s.nero)+'</div><div class="rp">'+pct(s.nero)+'</div></div></div>'
+    +'<div class="rrow totale"><div class="rl">TOTALE MESE</div><div class="rv">'+fmt(s.tot)+'</div></div></div>'
+    +'<div class="rcard"><div class="rcard-title">📅 Statistiche mese</div>'
+    +'<div class="rrow"><div class="rl">Giorni con incasso</div><div class="rv">'+ggAtt+' / '+giorni(curM,curA)+'</div></div>'
+    +'<div class="rrow"><div class="rl">Media giornaliera</div><div class="rv">'+media+'</div></div></div>'
+    +'<div class="rcard"><div class="rcard-title">📅 Riepilogo Anno '+curA+'</div>'+annoRows
+    +'<div class="rrow" style="background:var(--verde2)"><div class="rl" style="color:var(--verde);font-weight:800">TOTALE ANNO</div><div class="rv" style="color:var(--verde)">'+(totAnno.tot>0?fmt(totAnno.tot):"–")+'</div></div></div>'
+    +'<div class="rcard"><div class="rcard-title">📊 Composizione annuale</div>'
+    +'<div class="rrow"><div class="rl">💵 Cassa</div><div><div class="rv">'+fmt(totAnno.cassa)+'</div><div class="rp">'+pctA(totAnno.cassa)+'</div></div></div>'
+    +'<div class="rrow"><div class="rl">💳 POS</div><div><div class="rv">'+fmt(totAnno.pos)+'</div><div class="rp">'+pctA(totAnno.pos)+'</div></div></div>'
+    +'<div class="rrow"><div class="rl">📦 Altro</div><div><div class="rv">'+fmt(totAnno.asporto)+'</div><div class="rp">'+pctA(totAnno.asporto)+'</div></div></div>'
+    +'<div class="rrow nero"><div class="rl">🛵 GLOVO</div><div><div class="rv">'+fmt(totAnno.nero)+'</div><div class="rp">'+pctA(totAnno.nero)+'</div></div></div></div>';
+}
+function buildAnno(){
+  var totAnno={cassa:0,pos:0,asporto:0,nero:0,tot:0},rows="";
+  for(var m=1;m<=12;m++){
+    var s=sumData(load(m,curA));
+    totAnno.cassa+=s.cassa;totAnno.pos+=s.pos;totAnno.asporto+=s.asporto;totAnno.nero+=s.nero;totAnno.tot+=s.tot;
+    var isAtt=(m===curM);
+    rows+='<div class="anno-mese-row'+(isAtt?" open":"")+'" id="amr_'+m+'" onclick="togAnnoMese('+m+')">'
+    +'<div class="anno-mese-header"><span class="anno-mese-name">'+(isAtt?"▶ ":"")+MESI[m]+'</span><span class="anno-mese-tot '+(s.tot==0?"zero":"")+'">'+fmt(s.tot)+'</span></div>'
+    +'<div class="anno-mese-detail">'
+    +'<div class="anno-detail-item"><div class="adi-l">💵 Cassa</div><div class="adi-v">'+fmt(s.cassa)+'</div></div>'
+    +'<div class="anno-detail-item"><div class="adi-l">💳 POS</div><div class="adi-v">'+fmt(s.pos)+'</div></div>'
+    +'<div class="anno-detail-item"><div class="adi-l">📦 Altro</div><div class="adi-v">'+fmt(s.asporto)+'</div></div>'
+    +'<div class="anno-detail-item nero-item"><div class="adi-l">🛵 GLOVO</div><div class="adi-v">'+fmt(s.nero)+'</div></div>'
+    +'</div></div>';
+  }
+  document.getElementById("sezAnno").innerHTML=
+    '<div class="anno-card"><div class="anno-title">📅 Riepilogo Anno '+curA+'</div>'+rows
+    +'<div class="anno-totale-row"><div class="atl">TOTALE ANNO '+curA+'</div><div class="atv">'+fmt(totAnno.tot)+'</div></div></div>'
+    +'<div class="rcard"><div class="rcard-title">📊 Composizione annuale</div>'
+    +'<div class="rrow"><div class="rl">💵 Cassa totale</div><div><div class="rv">'+fmt(totAnno.cassa)+'</div><div class="rp">'+(totAnno.tot>0?(totAnno.cassa/totAnno.tot*100).toFixed(1)+"%":"–")+'</div></div></div>'
+    +'<div class="rrow"><div class="rl">💳 POS totale</div><div><div class="rv">'+fmt(totAnno.pos)+'</div><div class="rp">'+(totAnno.tot>0?(totAnno.pos/totAnno.tot*100).toFixed(1)+"%":"–")+'</div></div></div>'
+    +'<div class="rrow"><div class="rl">📦 Altro totale</div><div><div class="rv">'+fmt(totAnno.asporto)+'</div><div class="rp">'+(totAnno.tot>0?(totAnno.asporto/totAnno.tot*100).toFixed(1)+"%":"–")+'</div></div></div>'
+    +'<div class="rrow nero"><div class="rl">🛵 GLOVO totale</div><div><div class="rv">'+fmt(totAnno.nero)+'</div><div class="rp">'+(totAnno.tot>0?(totAnno.nero/totAnno.tot*100).toFixed(1)+"%":"–")+'</div></div></div></div>';
+}
+function togAnnoMese(m){document.getElementById("amr_"+m).classList.toggle("open")}
+function cambiaMe(dir){
+  curM+=dir;if(curM>12){curM=1;curA++}if(curM<1){curM=12;curA--}
+  syncAnnoInput();aggiornaHeader();
+  var at=document.querySelector(".tab.active");
+  var idx=[].indexOf.call(document.querySelectorAll(".tab"),at);
+  refresh(idx);
+}
+function aggiornaHeader(){
+  document.getElementById("navLabel").textContent=MESI[curM]+" "+curA;
+  var s=sumData(load(curM,curA));
+  document.getElementById("navSub").textContent=s.tot>0?"Totale: "+fmt(s.tot):"";
+  localStorage.setItem("piz_lastM",curM);localStorage.setItem("piz_lastA",curA);
+}
+function syncAnnoInput(){document.getElementById("selAnno").value=curA}
+function switchTab(t){
+  var map={giorni:0,mese:1,anno:2,imp:3},ids=["sezGiorni","sezMese","sezAnno","sezImp"];
+  document.querySelectorAll(".section").forEach(function(s){s.classList.remove("active")});
+  document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("active")});
+  document.getElementById(ids[map[t]]).classList.add("active");
+  document.querySelectorAll(".tab")[map[t]].classList.add("active");
+  refresh(map[t]);
+}
+function refresh(idx){
+  if(idx===0)buildGiorni();else if(idx===1)buildMese();else if(idx===2)buildAnno();
+  aggiornaHeader();
+}
+function openPrintModal(){document.getElementById("modalSub").textContent=MESI[curM]+" "+curA;document.getElementById("printModal").classList.add("open")}
+function closePrintModal(){document.getElementById("printModal").classList.remove("open")}
+function doPrint(tipo){
+  closePrintModal();var pa=document.getElementById("printArea"),now=new Date().toLocaleDateString("it-IT");
+  if(tipo==="giorni"){
+    var data=load(curM,curA),g=giorni(curM,curA),rows="",totC=0,totP=0,totA=0,totN=0,totT=0;
+    for(var i=1;i<=g;i++){var d=data[i]||{cassa:0,pos:0,asporto:0,nero:0,note:""};var t=totDay(d),dw=GG[new Date(curA,curM-1,i).getDay()];totC+=+d.cassa||0;totP+=+d.pos||0;totA+=+d.asporto||0;totN+=+d.nero||0;totT+=t;rows+="<tr><td><b>"+dw+" "+i+"</b></td><td>"+(d.cassa>0?fmt(d.cassa):"–")+"</td><td>"+(d.pos>0?fmt(d.pos):"–")+"</td><td>"+(d.asporto>0?fmt(d.asporto):"–")+'</td><td class="nero">'+(d.nero>0?fmt(d.nero):"–")+"</td><td><b>"+(t>0?fmt(t):"–")+"</b></td><td style='font-size:8pt;color:#666'>"+(d.note||"")+"</td></tr>"}
+    pa.innerHTML='<div class="pr-header"><h2>🍕 Bocc\xF2 Pizzeria — Prima Nota</h2><p>Dettaglio giornaliero • '+MESI[curM]+' '+curA+' • Stampato il '+now+'</p></div><table class="pr-table"><tr><th>Giorno</th><th>Cassa</th><th>POS</th><th>Altro</th><th>Glovo</th><th>Totale</th><th>Note</th></tr>'+rows+'<tr class="totrow"><td>TOTALE</td><td>'+fmt(totC)+'</td><td>'+fmt(totP)+'</td><td>'+fmt(totA)+'</td><td class="nero">'+fmt(totN)+'</td><td>'+fmt(totT)+'</td><td></td></tr></table><div class="pr-footer">Bocc\xF2 Pizzeria — Prima Nota Giornaliera</div>';
+  }else if(tipo==="mese"){
+    var s=sumData(load(curM,curA)),pct=function(v){return s.tot>0?(v/s.tot*100).toFixed(1)+"%":"–"},data=load(curM,curA),ggAtt=Object.values(data).filter(function(d){return totDay(d)>0}).length;
+    pa.innerHTML='<div class="pr-header"><h2>🍕 Bocc\xF2 Pizzeria — Prima Nota</h2><p>Riepilogo mensile • '+MESI[curM]+' '+curA+' • Stampato il '+now+'</p></div><table class="pr-table"><tr><th>Voce</th><th>Importo</th><th>% totale</th></tr><tr><td>💵 Cassa</td><td>'+fmt(s.cassa)+'</td><td>'+pct(s.cassa)+'</td></tr><tr><td>💳 POS</td><td>'+fmt(s.pos)+'</td><td>'+pct(s.pos)+'</td></tr><tr><td>📦 Altro</td><td>'+fmt(s.asporto)+'</td><td>'+pct(s.asporto)+'</td></tr><tr><td class="nero">🛵 GLOVO</td><td class="nero">'+fmt(s.nero)+'</td><td class="nero">'+pct(s.nero)+'</td></tr><tr class="totrow"><td>TOTALE MESE</td><td>'+fmt(s.tot)+'</td><td>100%</td></tr></table><table class="pr-table"><tr><th colspan="2">Statistiche</th></tr><tr><td>Giorni con incasso</td><td>'+ggAtt+' / '+giorni(curM,curA)+'</td></tr><tr><td>Media giornaliera</td><td>'+(ggAtt>0?fmt(s.tot/ggAtt):"–")+'</td></tr></table><div class="pr-footer">Bocc\xF2 Pizzeria — Riepilogo '+MESI[curM]+' '+curA+'</div>';
+  }else if(tipo==="anno"){
+    var rows2="",totA={cassa:0,pos:0,asporto:0,nero:0,tot:0};
+    for(var m=1;m<=12;m++){var s2=sumData(load(m,curA));totA.cassa+=s2.cassa;totA.pos+=s2.pos;totA.asporto+=s2.asporto;totA.nero+=s2.nero;totA.tot+=s2.tot;rows2+="<tr"+(m===curM?' style="background:#fffbe0"':"")+'><td><b>'+MESI[m]+'</b>'+(m===curM?" ◄":"")+"</td><td>"+fmt(s2.cassa)+"</td><td>"+fmt(s2.pos)+"</td><td>"+fmt(s2.asporto)+'</td><td class="nero">'+fmt(s2.nero)+"</td><td><b>"+fmt(s2.tot)+"</b></td></tr>"}
+    pa.innerHTML='<div class="pr-header"><h2>🍕 Bocc\xF2 Pizzeria — Prima Nota</h2><p>Riepilogo annuale • Anno '+curA+' • Stampato il '+now+'</p></div><table class="pr-table"><tr><th>Mese</th><th>Cassa</th><th>POS</th><th>Altro</th><th>Glovo</th><th>Totale</th></tr>'+rows2+'<tr class="totrow"><td>TOTALE '+curA+'</td><td>'+fmt(totA.cassa)+'</td><td>'+fmt(totA.pos)+'</td><td>'+fmt(totA.asporto)+'</td><td class="nero">'+fmt(totA.nero)+'</td><td>'+fmt(totA.tot)+'</td></tr></table><div class="pr-footer">Bocc\xF2 Pizzeria — Riepilogo Anno '+curA+'</div>';
+  }
+  setTimeout(function(){window.print()},120);
+}
+function resetMese(){if(!confirm("Azzerare tutti i dati di "+MESI[curM]+" "+curA+"?"))return;localStorage.removeItem(sKey(curM,curA));buildGiorni();updateBar();aggiornaHeader()}
+(function(){
+  var oggi=new Date();
+  curM=parseInt(localStorage.getItem("piz_lastM"))||oggi.getMonth()+1;
+  curA=parseInt(localStorage.getItem("piz_lastA"))||oggi.getFullYear();
+  document.getElementById("selAnno").value=curA;
+  document.getElementById("selAnno").addEventListener("change",function(){curA=parseInt(this.value)||curA;syncAnnoInput();aggiornaHeader();buildGiorni();updateBar()});
+  aggiornaHeader();buildGiorni();
+})();
+</script>
+</body>
+</html>
