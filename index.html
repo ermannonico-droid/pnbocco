@@ -306,4 +306,73 @@ function buildAnno(){
     +'<div class="anno-detail-item"><div class="adi-l">💵 Cassa</div><div class="adi-v">'+fmt(s.cassa)+'</div></div>'
     +'<div class="anno-detail-item"><div class="adi-l">💳 POS</div><div class="adi-v">'+fmt(s.pos)+'</div></div>'
     +'<div class="anno-detail-item"><div class="adi-l">📦 Altro</div><div class="adi-v">'+fmt(s.asporto)+'</div></div>'
+    +'<div class="anno-detail-item nero-item"><div class="adi-l">🛵 GLOVO</div><div class="adi-v">'+fmt(s.nero)+'</div></div>'
+    +'</div></div>';
+  }
+  document.getElementById("sezAnno").innerHTML=
+    '<div class="anno-card"><div class="anno-title">📅 Riepilogo Anno '+curA+'</div>'+rows
+    +'<div class="anno-totale-row"><div class="atl">TOTALE ANNO '+curA+'</div><div class="atv">'+fmt(totAnno.tot)+'</div></div></div>'
+    +'<div class="rcard"><div class="rcard-title">📊 Composizione annuale</div>'
+    +'<div class="rrow"><div class="rl">💵 Cassa totale</div><div><div class="rv">'+fmt(totAnno.cassa)+'</div><div class="rp">'+(totAnno.tot>0?(totAnno.cassa/totAnno.tot*100).toFixed(1)+"%":"–")+'</div></div></div>'
+    +'<div class="rrow"><div class="rl">💳 POS totale</div><div><div class="rv">'+fmt(totAnno.pos)+'</div><div class="rp">'+(totAnno.tot>0?(totAnno.pos/totAnno.tot*100).toFixed(1)+"%":"–")+'</div></div></div>'
+    +'<div class="rrow"><div class="rl">📦 Altro totale</div><div><div class="rv">'+fmt(totAnno.asporto)+'</div><div class="rp">'+(totAnno.tot>0?(totAnno.asporto/totAnno.tot*100).toFixed(1)+"%":"–")+'</div></div></div>'
+    +'<div class="rrow nero"><div class="rl">🛵 GLOVO totale</div><div><div class="rv">'+fmt(totAnno.nero)+'</div><div class="rp">'+(totAnno.tot>0?(totAnno.nero/totAnno.tot*100).toFixed(1)+"%":"–")+'</div></div></div></div>';
+}
+function togAnnoMese(m){document.getElementById("amr_"+m).classList.toggle("open")}
+function cambiaMe(dir){
+  curM+=dir;if(curM>12){curM=1;curA++}if(curM<1){curM=12;curA--}
+  syncAnnoInput();aggiornaHeader();
+  var at=document.querySelector(".tab.active");
+  var idx=[].indexOf.call(document.querySelectorAll(".tab"),at);
+  refresh(idx);
+}
+function aggiornaHeader(){
+  document.getElementById("navLabel").textContent=MESI[curM]+" "+curA;
+  var s=sumData(load(curM,curA));
+  document.getElementById("navSub").textContent=s.tot>0?"Totale: "+fmt(s.tot):"";
+  localStorage.setItem("piz_lastM",curM);localStorage.setItem("piz_lastA",curA);
+}
+function syncAnnoInput(){document.getElementById("selAnno").value=curA}
+function switchTab(t){
+  var map={giorni:0,mese:1,anno:2,imp:3},ids=["sezGiorni","sezMese","sezAnno","sezImp"];
+  document.querySelectorAll(".section").forEach(function(s){s.classList.remove("active")});
+  document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("active")});
+  document.getElementById(ids[map[t]]).classList.add("active");
+  document.querySelectorAll(".tab")[map[t]].classList.add("active");
+  refresh(map[t]);
+}
+function refresh(idx){
+  if(idx===0)buildGiorni();else if(idx===1)buildMese();else if(idx===2)buildAnno();
+  aggiornaHeader();
+}
+function openPrintModal(){document.getElementById("modalSub").textContent=MESI[curM]+" "+curA;document.getElementById("printModal").classList.add("open")}
+function closePrintModal(){document.getElementById("printModal").classList.remove("open")}
+function doPrint(tipo){
+  closePrintModal();var pa=document.getElementById("printArea"),now=new Date().toLocaleDateString("it-IT");
+  if(tipo==="giorni"){
+    var data=load(curM,curA),g=giorni(curM,curA),rows="",totC=0,totP=0,totA=0,totN=0,totT=0;
+    for(var i=1;i<=g;i++){var d=data[i]||{cassa:0,pos:0,asporto:0,nero:0,note:""};var t=totDay(d),dw=GG[new Date(curA,curM-1,i).getDay()];totC+=+d.cassa||0;totP+=+d.pos||0;totA+=+d.asporto||0;totN+=+d.nero||0;totT+=t;rows+="<tr><td><b>"+dw+" "+i+"</b></td><td>"+(d.cassa>0?fmt(d.cassa):"–")+"</td><td>"+(d.pos>0?fmt(d.pos):"–")+"</td><td>"+(d.asporto>0?fmt(d.asporto):"–")+'</td><td class="nero">'+(d.nero>0?fmt(d.nero):"–")+"</td><td><b>"+(t>0?fmt(t):"–")+"</b></td><td style='font-size:8pt;color:#666'>"+(d.note||"")+"</td></tr>"}
+    pa.innerHTML='<div class="pr-header"><h2>🍕 Bocc\xF2 Pizzeria — Prima Nota</h2><p>Dettaglio giornaliero • '+MESI[curM]+' '+curA+' • Stampato il '+now+'</p></div><table class="pr-table"><tr><th>Giorno</th><th>Cassa</th><th>POS</th><th>Altro</th><th>Glovo</th><th>Totale</th><th>Note</th></tr>'+rows+'<tr class="totrow"><td>TOTALE</td><td>'+fmt(totC)+'</td><td>'+fmt(totP)+'</td><td>'+fmt(totA)+'</td><td class="nero">'+fmt(totN)+'</td><td>'+fmt(totT)+'</td><td></td></tr></table><div class="pr-footer">Bocc\xF2 Pizzeria — Prima Nota Giornaliera</div>';
+  }else if(tipo==="mese"){
+    var s=sumData(load(curM,curA)),pct=function(v){return s.tot>0?(v/s.tot*100).toFixed(1)+"%":"–"},data=load(curM,curA),ggAtt=Object.values(data).filter(function(d){return totDay(d)>0}).length;
+    pa.innerHTML='<div class="pr-header"><h2>🍕 Bocc\xF2 Pizzeria — Prima Nota</h2><p>Riepilogo mensile • '+MESI[curM]+' '+curA+' • Stampato il '+now+'</p></div><table class="pr-table"><tr><th>Voce</th><th>Importo</th><th>% totale</th></tr><tr><td>💵 Cassa</td><td>'+fmt(s.cassa)+'</td><td>'+pct(s.cassa)+'</td></tr><tr><td>💳 POS</td><td>'+fmt(s.pos)+'</td><td>'+pct(s.pos)+'</td></tr><tr><td>📦 Altro</td><td>'+fmt(s.asporto)+'</td><td>'+pct(s.asporto)+'</td></tr><tr><td class="nero">🛵 GLOVO</td><td class="nero">'+fmt(s.nero)+'</td><td class="nero">'+pct(s.nero)+'</td></tr><tr class="totrow"><td>TOTALE MESE</td><td>'+fmt(s.tot)+'</td><td>100%</td></tr></table><table class="pr-table"><tr><th colspan="2">Statistiche</th></tr><tr><td>Giorni con incasso</td><td>'+ggAtt+' / '+giorni(curM,curA)+'</td></tr><tr><td>Media giornaliera</td><td>'+(ggAtt>0?fmt(s.tot/ggAtt):"–")+'</td></tr></table><div class="pr-footer">Bocc\xF2 Pizzeria — Riepilogo '+MESI[curM]+' '+curA+'</div>';
+  }else if(tipo==="anno"){
+    var rows2="",totA={cassa:0,pos:0,asporto:0,nero:0,tot:0};
+    for(var m=1;m<=12;m++){var s2=sumData(load(m,curA));totA.cassa+=s2.cassa;totA.pos+=s2.pos;totA.asporto+=s2.asporto;totA.nero+=s2.nero;totA.tot+=s2.tot;rows2+="<tr"+(m===curM?' style="background:#fffbe0"':"")+'><td><b>'+MESI[m]+'</b>'+(m===curM?" ◄":"")+"</td><td>"+fmt(s2.cassa)+"</td><td>"+fmt(s2.pos)+"</td><td>"+fmt(s2.asporto)+'</td><td class="nero">'+fmt(s2.nero)+"</td><td><b>"+fmt(s2.tot)+"</b></td></tr>"}
+    pa.innerHTML='<div class="pr-header"><h2>🍕 Bocc\xF2 Pizzeria — Prima Nota</h2><p>Riepilogo annuale • Anno '+curA+' • Stampato il '+now+'</p></div><table class="pr-table"><tr><th>Mese</th><th>Cassa</th><th>POS</th><th>Altro</th><th>Glovo</th><th>Totale</th></tr>'+rows2+'<tr class="totrow"><td>TOTALE '+curA+'</td><td>'+fmt(totA.cassa)+'</td><td>'+fmt(totA.pos)+'</td><td>'+fmt(totA.asporto)+'</td><td class="nero">'+fmt(totA.nero)+'</td><td>'+fmt(totA.tot)+'</td></tr></table><div class="pr-footer">Bocc\xF2 Pizzeria — Riepilogo Anno '+curA+'</div>';
+  }
+  setTimeout(function(){window.print()},120);
+}
+function resetMese(){if(!confirm("Azzerare tutti i dati di "+MESI[curM]+" "+curA+"?"))return;localStorage.removeItem(sKey(curM,curA));buildGiorni();updateBar();aggiornaHeader()}
+(function(){
+  var oggi=new Date();
+  curM=parseInt(localStorage.getItem("piz_lastM"))||oggi.getMonth()+1;
+  curA=parseInt(localStorage.getItem("piz_lastA"))||oggi.getFullYear();
+  document.getElementById("selAnno").value=curA;
+  document.getElementById("selAnno").addEventListener("change",function(){curA=parseInt(this.value)||curA;syncAnnoInput();aggiornaHeader();buildGiorni();updateBar()});
+  aggiornaHeader();buildGiorni();
+})();
+</script>
+</body>
+</html>
     +'<div class="anno-detail-item nero-item"><div class="adi-l">🛵 GLOVO</div><di
